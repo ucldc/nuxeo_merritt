@@ -1,0 +1,10 @@
+template:
+  path: eventbridge-scheduler-for-lambda.yaml
+  type: file
+parameters:
+  Namespace: nuxeo-merritt-patching
+  TargetLambdaArn: !stack_output_external pad-dsc-trigger-patching::LambdaFunctionArn
+  Description: Scheduler for nuxeo-merritt atom feed creation regular patching
+  # Wednesdays at 9:00am
+  ScheduleExpression: "cron(00 09 ? * 4 *)"
+  Input: '{"codebuild_project": "nuxeo_merritt-application-deploy"}'
